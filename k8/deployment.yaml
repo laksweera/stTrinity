@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ideaboard-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ideaboard
+  template:
+    metadata:
+      labels:
+        app: ideaboard
+    spec:
+      containers:
+        - name: app
+          image: your-dockerhub-user/the-idea-board:latest
+          ports:
+            - containerPort: 3000
+          env:
+            - name: DATABASE_URL
+              value: postgresql://postgres:postgres@db:5432/ideaboard
